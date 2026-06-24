@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art Gallery — Dhaka | Handcrafted Original Paintings by Iqbal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F2E7;
+    --cream-deep:#EFE7D6;
+    --ink:#1C2B24;
+    --terracotta:#B5491C;
+    --paddy:#3C6E55;
+    --river:#1F4E5F;
+    --gold:#C9A227;
+    --line: rgba(28,43,36,0.14);
+    --max-w: 1320px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%; height:auto;}
+  a{color:inherit;}
+
+  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 32px;}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,242,231,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:21px;
+    letter-spacing:0.01em;
+  }
+  .brand span{ color:var(--terracotta); font-style:italic; font-weight:400;}
+  .topnav{display:flex; gap:32px; font-size:14px; letter-spacing:0.03em; text-transform:uppercase;}
+  .topnav a{text-decoration:none; opacity:0.75; transition:opacity .2s, color .2s;}
+  .topnav a:hover{opacity:1; color:var(--terracotta);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:var(--ink);
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.1fr 0.85fr 1fr 0.95fr;
+    grid-template-rows: 1fr 1fr;
+    gap:6px;
+    height:78vh;
+    min-height:480px;
+    max-height:760px;
+  }
+  .hero-grid .tile{
+    position:relative;
+    overflow:hidden;
+    background:#0e1310;
+  }
+  .hero-grid .tile img{
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:saturate(0.96) contrast(1.02);
+    transition:transform 8s cubic-bezier(.2,.6,.2,1);
+  }
+  .hero-grid .tile:hover img{ transform:scale(1.08); }
+  .hero-grid .t1{ grid-column:1; grid-row:1/3; }
+  .hero-grid .t2{ grid-column:2; grid-row:1; }
+  .hero-grid .t3{ grid-column:2; grid-row:2; }
+  .hero-grid .t4{ grid-column:3; grid-row:1/3; }
+  .hero-grid .t5{ grid-column:4; grid-row:1; }
+  .hero-grid .t6{ grid-column:4; grid-row:2; }
+  .hero-scrim{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(15,20,17,0.08) 0%, rgba(15,20,17,0.22) 38%, rgba(15,20,17,0.93) 100%);
+    pointer-events:none;
+  }
+  .hero-content{
+    position:absolute; z-index:2;
+    left:0; bottom:0; right:0;
+    padding:0 32px 56px;
+    max-width:var(--max-w); margin:0 auto;
+    color:var(--cream);
+  }
+  .hero-locline{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(247,242,231,0.7);
+    margin-bottom:16px;
+  }
+  .hero-locline .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--terracotta);
+    box-shadow:0 0 0 4px rgba(181,73,28,0.25);
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:''; width:28px; height:1px; background:var(--gold);
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(40px, 7vw, 84px);
+    line-height:1.04;
+    max-width:780px;
+    margin-bottom:22px;
+  }
+  .hero p{
+    font-size:17px;
+    line-height:1.6;
+    max-width:480px;
+    color:rgba(247,242,231,0.82);
+    margin-bottom:32px;
+  }
+  .hero-meta{
+    display:flex; gap:28px; align-items:center; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--terracotta);
+    color:var(--cream);
+    padding:14px 26px;
+    font-size:13.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    transition:background .2s, transform .15s;
+  }
+  .btn:hover{ background:#9c3d17; transform:translateY(-1px);}
+  .btn-outline{
+    background:transparent;
+    border:1px solid rgba(247,242,231,0.45);
+    color:var(--cream);
+  }
+  .btn-outline:hover{ background:rgba(247,242,231,0.12); border-color:var(--cream); }
+  .hero-caption{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:rgba(247,242,231,0.65);
+  }
+
+  /* ===== Intro strip ===== */
+  .intro{
+    padding:84px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .intro .wrap{
+    display:grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap:64px;
+  }
+  .intro-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--paddy);
+  }
+  .intro h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(26px,3.4vw,38px);
+    line-height:1.25;
+    margin-top:14px;
+  }
+  .intro-body p{
+    font-size:16px;
+    line-height:1.75;
+    color:rgba(28,43,36,0.78);
+    margin-bottom:16px;
+  }
+  .intro-stats{
+    display:flex; gap:40px; margin-top:28px;
+  }
+  .stat-num{
+    font-family:'Fraunces', serif;
+    font-size:34px;
+    font-weight:600;
+    color:var(--terracotta);
+  }
+  .stat-label{
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:rgba(28,43,36,0.6);
+    margin-top:2px;
+  }
+
+  /* ===== Brushstroke divider ===== */
+  .divider{
+    width:100%;
+    height:34px;
+    margin:0 auto;
+    display:block;
+    opacity:0.85;
+  }
+
+  /* ===== Filter bar ===== */
+  .filter-section{
+    padding:54px 0 0;
+  }
+  .filter-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:18px;
+    margin-bottom:34px;
+  }
+  .filter-head h2{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:32px;
+  }
+  .filter-count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:rgba(28,43,36,0.55);
+  }
+  .tabs{
+    display:flex; gap:8px; flex-wrap:wrap;
+    margin-bottom:48px;
+  }
+  .tab{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.02em;
+    padding:9px 18px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    border-radius:100px;
+    transition:all .2s;
+    white-space:nowrap;
+  }
+  .tab .n{ opacity:0.5; margin-left:6px; }
+  .tab:hover{ border-color:var(--terracotta); color:var(--terracotta); }
+  .tab.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--cream);
+  }
+  .tab.active .n{ opacity:0.6; }
+
+  /* ===== Gallery grid ===== */
+  .gallery{
+    padding-bottom:100px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:36px 28px;
+  }
+  .card{
+    cursor:pointer;
+    opacity:0; transform:translateY(18px);
+    animation:rise .5s ease forwards;
+  }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .card-frame{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  .card-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .6s cubic-bezier(.2,.7,.2,1), filter .4s;
+  }
+  .card:hover .card-frame img{ transform:scale(1.045); }
+  .card-tag{
+    position:absolute; top:12px; left:12px;
+    background:rgba(247,242,231,0.94);
+    color:var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    padding:5px 10px;
+    text-transform:uppercase;
+  }
+  .card-price{
+    position:absolute; bottom:12px; right:12px;
+    background:var(--terracotta);
+    color:var(--cream);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    padding:6px 11px;
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity .25s, transform .25s;
+  }
+  .card:hover .card-price{ opacity:1; transform:translateY(0); }
+  .card-title{
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    font-weight:500;
+    margin-bottom:4px;
+  }
+  .card-sub{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:rgba(28,43,36,0.58);
+    display:flex; justify-content:space-between;
+  }
+
+  /* aspect ratios per orientation, kept true to original painting */
+  .card-frame.portrait{ aspect-ratio: 3/4; }
+  .card-frame.landscape{ aspect-ratio: 4/3; }
+  .card-frame.square{ aspect-ratio: 1/1; }
+
+  /* ===== Lightbox ===== */
+  .lightbox{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(17,22,18,0.96);
+    display:none;
+    align-items:center; justify-content:center;
+    padding:40px;
+  }
+  .lightbox.open{ display:flex; }
+  .lb-inner{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:48px;
+    max-width:1180px;
+    width:100%;
+    max-height:88vh;
+    align-items:center;
+  }
+  .lb-imgwrap{
+    max-height:88vh;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lb-imgwrap img{
+    max-height:88vh; max-width:100%;
+    object-fit:contain;
+    box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  }
+  .lb-info{ color:var(--cream); }
+  .lb-series{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .lb-title{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:36px;
+    line-height:1.15;
+    margin-bottom:22px;
+  }
+  .lb-row{
+    display:flex; justify-content:space-between;
+    padding:13px 0;
+    border-top:1px solid rgba(247,242,231,0.18);
+    font-size:14px;
+  }
+  .lb-row:last-of-type{ border-bottom:1px solid rgba(247,242,231,0.18); }
+  .lb-row .k{ color:rgba(247,242,231,0.55); font-family:'JetBrains Mono', monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:0.04em;}
+  .lb-row .v{ font-family:'JetBrains Mono', monospace; }
+  .lb-price{
+    margin-top:26px;
+    font-family:'Fraunces', serif;
+    font-size:28px;
+    color:var(--terracotta);
+  }
+  .lb-price small{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:rgba(247,242,231,0.5);
+    display:block;
+    margin-bottom:4px;
+    font-weight:400;
+  }
+  .lb-enquire-btn{
+    margin-top:24px;
+    text-decoration:none;
+  }
+  .lb-close{
+    position:absolute; top:28px; right:32px;
+    color:var(--cream);
+    background:none; border:1px solid rgba(247,242,231,0.3);
+    width:42px; height:42px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  .lb-close:hover{ background:rgba(247,242,231,0.12); }
+  .lb-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:none; border:1px solid rgba(247,242,231,0.3);
+    color:var(--cream);
+    width:46px; height:46px; border-radius:50%;
+    font-size:18px; cursor:pointer;
+    transition:background .2s;
+  }
+  .lb-nav:hover{ background:rgba(247,242,231,0.12); }
+  .lb-prev{ left:32px; }
+  .lb-next{ right:32px; }
+
+  /* ===== Inquiry form ===== */
+  .inquire{
+    background:var(--cream-deep);
+    padding:96px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .inquire .wrap{
+    display:grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap:64px;
+    align-items:start;
+  }
+  .inquire-head .intro-label{ margin-bottom:14px; }
+  .inquire-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(28px,3.6vw,40px);
+    line-height:1.2;
+    margin-bottom:18px;
+  }
+  .inquire-head p{
+    font-size:15.5px;
+    line-height:1.75;
+    color:rgba(28,43,36,0.75);
+    max-width:420px;
+    margin-bottom:28px;
+  }
+  .inquire-direct{
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .inquire-direct a{
+    display:flex; align-items:center; gap:12px;
+    text-decoration:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    color:var(--ink);
+  }
+  .inquire-direct a span.ic{
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+    flex-shrink:0;
+  }
+  .inquire-direct a:hover{ color:var(--terracotta); }
+
+  .form-card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    padding:40px;
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.full{ grid-column:1/-1; }
+  .field label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:rgba(28,43,36,0.6);
+  }
+  .field input, .field select, .field textarea{
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    padding:12px 14px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    border-radius:2px;
+    outline:none;
+    transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--terracotta);
+  }
+  .field textarea{ resize:vertical; min-height:96px; font-family:'Work Sans', sans-serif; }
+  .form-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:8px; gap:16px; flex-wrap:wrap;
+  }
+  .form-note{
+    font-size:12.5px;
+    color:rgba(28,43,36,0.55);
+    max-width:280px;
+  }
+  .form-submit{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    background:var(--terracotta);
+    color:var(--cream);
+    border:none;
+    padding:15px 30px;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  .form-submit:hover{ background:#9c3d17; }
+  .form-success{
+    display:none;
+    background:var(--paddy);
+    color:var(--cream);
+    padding:18px 22px;
+    font-size:14px;
+    margin-top:18px;
+  }
+  .form-success.show{ display:block; }
+  footer{
+    background:var(--ink);
+    color:var(--cream);
+    padding:64px 0 36px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap:48px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(247,242,231,0.14);
+  }
+  .foot-brand{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:24px;
+    margin-bottom:14px;
+  }
+  .foot-grid p{
+    font-size:14.5px;
+    line-height:1.7;
+    color:rgba(247,242,231,0.65);
+    max-width:340px;
+  }
+  .foot-h{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--gold);
+    margin-bottom:16px;
+  }
+  .foot-grid ul{ list-style:none; }
+  .foot-grid li{ margin-bottom:10px; font-size:14.5px; color:rgba(247,242,231,0.78);}
+  .foot-bottom{
+    display:flex; justify-content:space-between;
+    padding-top:24px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:rgba(247,242,231,0.45);
+    flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width: 980px){
+    .grid{ grid-template-columns:repeat(2,1fr); }
+    .intro .wrap{ grid-template-columns:1fr; gap:28px; }
+    .inquire .wrap{ grid-template-columns:1fr; gap:40px; }
+    .form-card{ padding:28px; }
+    .lb-inner{ grid-template-columns:1fr; max-height:none; padding-top:40px;}
+    .lb-imgwrap{ max-height:50vh; }
+    .lb-imgwrap img{ max-height:50vh; }
+    .foot-grid{ grid-template-columns:1fr; gap:32px; }
+    .topnav{ display:none; }
+    .hero-grid{
+      grid-template-columns:1fr 1fr;
+      grid-template-rows:1fr 1fr 1fr;
+      height:62vh;
+    }
+    .hero-grid .t1{ grid-column:1; grid-row:1/3; }
+    .hero-grid .t2{ grid-column:2; grid-row:1; }
+    .hero-grid .t3{ grid-column:2; grid-row:2; }
+    .hero-grid .t4{ grid-column:1/3; grid-row:3; }
+    .hero-grid .t5{ display:none; }
+    .hero-grid .t6{ display:none; }
+  }
+  @media (max-width: 600px){
+    .grid{ grid-template-columns:1fr; }
+    .wrap{ padding:0 20px; }
+    .hero-content{ padding:0 20px 40px; }
+    .lightbox{ padding:16px; }
+    .lb-close{ top:16px; right:16px; }
+    .lb-prev{ left:8px; } .lb-next{ right:8px; }
+    .form-row{ grid-template-columns:1fr; }
+    .hero-grid{
+      grid-template-columns:1fr 1fr;
+      grid-template-rows:1fr 1fr;
+      height:54vh; min-height:380px;
+    }
+    .hero-grid .t1{ grid-column:1/3; grid-row:1; }
+    .hero-grid .t2{ grid-column:1; grid-row:2; }
+    .hero-grid .t3{ grid-column:2; grid-row:2; }
+    .hero-grid .t4{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{ animation:none; opacity:1; transform:none; }
+    .card-frame img{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">The Art <span>Gallery</span></div>
+      <nav class="topnav">
+        <a href="#collection">Collection</a>
+        <a href="#about">About the Artist</a>
+        <a href="#inquire">Acquire</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="tile t1"><img src="images/09-ruposhi-bangla-summer-3.jpg" alt="Ruposhi Bangla, woman in a garden, acrylic on canvas"></div>
+      <div class="tile t2"><img src="images/21-ruposhi-bangla-17.jpg" alt="Boats on the riverbank, acrylic on canvas"></div>
+      <div class="tile t3"><img src="images/27-gypsy-3.jpg" alt="Gypsy 3, acrylic on canvas"></div>
+      <div class="tile t4"><img src="images/19-ruposhi-bangla-summer-15.jpg" alt="Cattle grazing under trees, acrylic on paper"></div>
+      <div class="tile t5"><img src="images/14-ruposhi-bangla-10.jpg" alt="Fishermen with net, watercolor on paper"></div>
+      <div class="tile t6"><img src="images/03-ruposhi-bangla-summer-1.jpg" alt="Village by the river, acrylic on canvas"></div>
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-locline"><span class="dot"></span> Dhaka, Bangladesh — Original Studio Works</div>
+      <div class="hero-eyebrow">Hand-painted. One of one.</div>
+      <h1>Light, river,<br>and the long Bengal field.</h1>
+      <p>A Dhaka-based gallery of original, handcrafted paintings by Iqbal — every canvas painted by hand, signed, and sold as a single one-of-a-kind edition. No prints, no reproductions.</p>
+      <div class="hero-meta">
+        <a class="btn" href="#collection">View the Collection ↓</a>
+        <a class="btn btn-outline" href="#inquire">Make an Enquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <div class="intro-label">Based in Dhaka</div>
+        <h2>Handcrafted paintings, made one at a time.</h2>
+      </div>
+      <div class="intro-body">
+        <p>The Art Gallery is a Dhaka-based studio representing the original work of artist Iqbal. Every painting in this catalogue is hand-painted from start to finish — no prints, no giclée, no reproductions. What you see is the canvas itself, and once it sells, that exact painting is gone.</p>
+        <p>The collection centres on <em>Ruposhi Bangla</em> — "Beautiful Bengal" — a long-running series of harvest fields, river crossings, and village life rendered in acrylic and watercolour. Alongside it sit two large oils from <em>Awaiting</em>, a more somber pair built around rope, chain, and the architecture of a ship's hold, and a small set of looser figure studies.</p>
+        <div class="intro-stats">
+          <div><div class="stat-num">27</div><div class="stat-label">Original Works</div></div>
+          <div><div class="stat-num">04</div><div class="stat-label">Series</div></div>
+          <div><div class="stat-num">1/1</div><div class="stat-label">One of a Kind</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="divider" viewBox="0 0 1320 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 17 Q 110 4, 220 18 T 440 16 T 660 19 T 880 14 T 1100 20 T 1320 16" stroke="#B5491C" stroke-width="2" fill="none" opacity="0.55"/>
+  </svg>
+
+  <section class="filter-section" id="collection">
+    <div class="wrap">
+      <div class="filter-head">
+        <h2>Browse the Collection</h2>
+        <div class="filter-count" id="resultCount">27 works</div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">←</button>
+    <button class="lb-nav lb-next" id="lbNext">→</button>
+    <div class="lb-inner">
+      <div class="lb-imgwrap"><img id="lbImg" src="" alt=""></div>
+      <div class="lb-info">
+        <div class="lb-series" id="lbSeries"></div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-row"><span class="k">Medium</span><span class="v" id="lbMedia"></span></div>
+        <div class="lb-row"><span class="k">Size</span><span class="v" id="lbSize"></span></div>
+        <div class="lb-row"><span class="k">Year</span><span class="v" id="lbYear"></span></div>
+        <div class="lb-price"><small>Price</small><span id="lbPrice"></span></div>
+        <a href="#inquire" class="btn lb-enquire-btn" id="lbEnquireBtn">Enquire About This Piece →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="inquire" id="inquire">
+    <div class="wrap">
+      <div class="inquire-head">
+        <div class="intro-label">Enquire</div>
+        <h2>Interested in a painting?</h2>
+        <p>Leave your name and number and we'll get back to you with availability, framing options, and shipping from our Dhaka studio. You can also reach us directly below.</p>
+        <div class="inquire-direct">
+          <a href="tel:+8801000000000"><span class="ic">☎</span> +880 1000-000000</a>
+          <a href="mailto:hello@theartgallery.com.bd"><span class="ic">✉</span> hello@theartgallery.com.bd</a>
+          <a href="https://wa.me/8801000000000" target="_blank" rel="noopener"><span class="ic">●</span> Chat on WhatsApp</a>
+        </div>
+      </div>
+
+      <form class="form-card" id="inquiryForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="fName">Full Name</label>
+            <input type="text" id="fName" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone Number</label>
+            <input type="tel" id="fPhone" name="phone" placeholder="+880 1XXX-XXXXXX" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fEmail">Email (optional)</label>
+            <input type="email" id="fEmail" name="email" placeholder="you@email.com">
+          </div>
+          <div class="field">
+            <label for="fArtwork">Painting of Interest</label>
+            <select id="fArtwork" name="artwork">
+              <option value="">General enquiry</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="fMessage">Message</label>
+            <textarea id="fMessage" name="message" placeholder="Tell us a little about what you're looking for — size, budget, or which piece caught your eye."></textarea>
+          </div>
+        </div>
+        <div class="form-foot">
+          <div class="form-note">We typically reply within 24 hours. Your details are only used to respond to this enquiry.</div>
+          <button type="submit" class="form-submit">Send Enquiry →</button>
+        </div>
+        <div class="form-success" id="formSuccess">Thank you — your enquiry has been received. We'll be in touch shortly at the number or email you provided.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer id="about">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand">The Art Gallery</div>
+          <p>A Dhaka-based gallery representing the original, handcrafted paintings of artist Iqbal. Every piece in this catalogue is hand-painted and one of a kind — no prints, no reproductions, ever.</p>
+        </div>
+        <div>
+          <div class="foot-h">Series</div>
+          <ul>
+            <li>Ruposhi Bangla</li>
+            <li>Awaiting</li>
+            <li>Gypsy</li>
+            <li>Untitled Studies</li>
+          </ul>
+        </div>
+        <div>
+          <div class="foot-h">Visit / Contact</div>
+          <ul>
+            <li>Dhaka, Bangladesh</li>
+            <li>Prices listed in BDT, per work</li>
+            <li>Shipping &amp; framing arranged on request</li>
+            <li><a href="#inquire">Send an enquiry →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 The Art Gallery, Dhaka. All works reproduced with permission of the artist.</span>
+        <span>27 handcrafted originals · One of a kind</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+let ARTWORKS = [];
+let FILTERED = [];
+let activeSeries = 'All';
+let lbIndex = 0;
+
+async function loadData(){
+  const res = await fetch('artworks.json');
+  ARTWORKS = await res.json();
+  buildTabs();
+  applyFilter('All');
+}
+
+function fmtPrice(n){
+  // Indian/Bengali style lakh grouping for BDT
+  const s = n.toString();
+  let last3 = s.slice(-3);
+  let rest = s.slice(0, -3);
+  if(rest !== ''){
+    rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+    return 'BDT ' + rest + ',' + last3 + '/-';
+  }
+  return 'BDT ' + last3 + '/-';
+}
+
+function buildTabs(){
+  const seriesCounts = {};
+  ARTWORKS.forEach(a => seriesCounts[a.series] = (seriesCounts[a.series]||0)+1);
+  const order = ['Ruposhi Bangla','Awaiting','Gypsy','Untitled'];
+  const tabsEl = document.getElementById('tabs');
+  const allTab = makeTab('All', ARTWORKS.length, true);
+  tabsEl.appendChild(allTab);
+  order.forEach(s => {
+    if(seriesCounts[s]){
+      tabsEl.appendChild(makeTab(s, seriesCounts[s], false));
+    }
+  });
+}
+
+function makeTab(name, count, active){
+  const btn = document.createElement('button');
+  btn.className = 'tab' + (active ? ' active' : '');
+  btn.innerHTML = `${name} <span class="n">${count}</span>`;
+  btn.addEventListener('click', () => applyFilter(name));
+  btn.dataset.series = name;
+  return btn;
+}
+
+function applyFilter(series){
+  activeSeries = series;
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.series === series);
+  });
+  FILTERED = series === 'All' ? ARTWORKS.slice() : ARTWORKS.filter(a => a.series === series);
+  document.getElementById('resultCount').textContent = `${FILTERED.length} work${FILTERED.length!==1?'s':''}`;
+  renderGrid();
+}
+
+function renderGrid(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  FILTERED.forEach((a, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = (Math.min(i,12) * 0.05) + 's';
+    card.innerHTML = `
+      <div class="card-frame ${a.orientation}">
+        <img src="${a.image}" alt="${a.title}" loading="lazy">
+        <div class="card-tag">${a.series}</div>
+        <div class="card-price">${fmtPrice(a.price)}</div>
+      </div>
+      <div class="card-title">${a.title}</div>
+      <div class="card-sub"><span>${a.media}</span><span>${a.size}</span></div>
+    `;
+    card.addEventListener('click', () => openLightbox(i));
+    grid.appendChild(card);
+  });
+}
+
+function openLightbox(index){
+  lbIndex = index;
+  renderLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderLightbox(){
+  const a = FILTERED[lbIndex];
+  document.getElementById('lbImg').src = a.image;
+  document.getElementById('lbImg').alt = a.title;
+  document.getElementById('lbSeries').textContent = a.series + ' Series';
+  document.getElementById('lbTitle').textContent = a.title;
+  document.getElementById('lbMedia').textContent = a.media;
+  document.getElementById('lbSize').textContent = a.size;
+  document.getElementById('lbYear').textContent = a.year;
+  document.getElementById('lbPrice').textContent = fmtPrice(a.price);
+  document.getElementById('lbEnquireBtn').dataset.artworkId = a.id;
+}
+function navLightbox(dir){
+  lbIndex = (lbIndex + dir + FILTERED.length) % FILTERED.length;
+  renderLightbox();
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => navLightbox(-1));
+document.getElementById('lbNext').addEventListener('click', () => navLightbox(1));
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if(e.target.id === 'lightbox') closeLightbox();
+});
+document.addEventListener('keydown', (e) => {
+  if(!document.getElementById('lightbox').classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowLeft') navLightbox(-1);
+  if(e.key === 'ArrowRight') navLightbox(1);
+});
+
+/* ===== Inquiry form: populate dropdown + handle enquire/submit ===== */
+function populateArtworkSelect(){
+  const select = document.getElementById('fArtwork');
+  ARTWORKS.forEach(a => {
+    const opt = document.createElement('option');
+    opt.value = a.id;
+    opt.textContent = `${a.title} — ${fmtPrice(a.price)}`;
+    select.appendChild(opt);
+  });
+}
+
+document.getElementById('lbEnquireBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  const id = e.currentTarget.dataset.artworkId;
+  const select = document.getElementById('fArtwork');
+  if(id) select.value = id;
+  closeLightbox();
+  document.getElementById('inquire').scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(() => document.getElementById('fName').focus(), 500);
+});
+
+// ⚠️ Paste your Apps Script Web App URL here after deploying:
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycby_2nqsQ1kAIOXRKzSA-_0HcP1Hk5CKttJD4G-eTxr5XgRIpphmlZT3igrsaOEnTnPa/exec';
+
+document.getElementById('inquiryForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = e.target;
+  const submitBtn = form.querySelector('.form-submit');
+  const name = form.name.value.trim();
+  const phone = form.phone.value.trim();
+  const email = form.email.value.trim();
+  const artworkId = form.artwork.value;
+  const message = form.message.value.trim();
+  const artwork = ARTWORKS.find(a => a.id === artworkId);
+  const artworkLabel = artwork ? `${artwork.title} (${fmtPrice(artwork.price)})` : 'General enquiry';
+
+  const payload = { name, phone, email, artwork: artworkLabel, message };
+
+  const successBox = document.getElementById('formSuccess');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending…';
+
+  fetch(SHEET_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' }, // avoids CORS preflight on Apps Script
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    successBox.classList.add('show');
+    successBox.innerHTML = `Thank you, ${name.split(' ')[0] || 'there'} — your enquiry has been received. We'll be in touch shortly at ${phone || email}.`;
+    form.reset();
+  })
+  .catch(() => {
+    // Fallback: open a pre-filled email if the sheet endpoint can't be reached
+    const subject = encodeURIComponent('Painting Enquiry' + (artwork ? ' — ' + artwork.title : ''));
+    const bodyLines = [
+      `Name: ${name}`, `Phone: ${phone}`, email ? `Email: ${email}` : null,
+      `Painting: ${artworkLabel}`, '', message || '(no message provided)'
+    ].filter(Boolean);
+    const mailtoLink = `mailto:hello@theartgallery.com.bd?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    successBox.classList.add('show');
+    successBox.innerHTML = `We couldn't reach our server, so we've opened an email for you instead. If nothing opened, <a href="${mailtoLink}" style="color:#fff;text-decoration:underline;">click here</a>.`;
+    window.location.href = mailtoLink;
+    form.reset();
+  })
+  .finally(() => {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Enquiry →';
+  });
+});
+
+loadData().then(populateArtworkSelect);
+</script>
+
+</body>
+</html>
